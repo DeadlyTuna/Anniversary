@@ -5,16 +5,9 @@ import Globe2D from './Globe2D'
 import ErrorBoundary from './ErrorBoundary'
 import { PHOTOS, GEO_PHOTOS, fmtDate } from '../data'
 
-function hasWebGL() {
-  try {
-    const c = document.createElement('canvas')
-    return !!(c.getContext('webgl2') || c.getContext('webgl'))
-  } catch { return false }
-}
-
 export default function Journey({ onOpen }) {
   const [active, setActive] = useState(null) // { lat, lon, geoIndex, name, date, idx }
-  const [use3D] = useState(() => !/[?&]force2d/.test(location.search) && hasWebGL())
+  const [use3D] = useState(() => !/[?&]force2d/.test(location.search))
   const cardsRef = useRef([])
   const sectionRef = useRef(null)
 
